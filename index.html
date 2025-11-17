@@ -1,0 +1,2771 @@
+
+
+<!DOCTYPE html>
+<html> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Market</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { 
+    width: 100%; 
+    height: 100%; 
+    overflow-x: hidden;
+    
+}
+
+/* BACKGROUND */
+#sectionA {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+
+    background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 4, 31, 0.9), rgba(0, 0, 0, 0.95)),
+        radial-gradient(circle at center top, rgba(20, 60, 255, 0.35), rgba(0, 0, 0, 0) 65%),
+        url("Gemini_Generated_Image_rhm9y6rhm9y6rhm9.png") no-repeat center center;
+    
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+.nav-bar {
+    width: 50%; max-width: 1200px;
+    margin: auto; padding: 12px 25px;
+    display: flex; 
+    justify-content: space-between; /* للحفاظ على المسافة بين أقصى اليسار وأقصى اليمين */
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50px;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.801);
+    position: relative; top: 20px;
+}
+
+/* تم تعديل الهامش لليمين بدلاً من اليسار للـ LTR */
+.logo {
+    margin-right: 30px; /* تم تغيير margin-left إلى margin-right */
+    font-size: 22px; font-weight: 700;
+    color: white; letter-spacing: 1px;
+}
+.logo span { color: #4a7cff; }
+
+/* ABOUT US */
+.about-link {
+    color: white;
+    font-weight: 500;
+    font-size: 12px;
+    /* تم تغيير الهامش لليمين لدفعه بعيداً عن زر اللغة */
+    margin-right: 15px; 
+    text-decoration: none;
+}
+
+/* LANG BUTTON */
+.lang-wrapper {
+    position: relative;
+    /* نحتاج لتجميع رابط About Us وزر اللغة ليكونوا على اليمين */
+    display: flex;
+    align-items: center;
+}
+.lang-btn {
+    padding: 8px 20px;
+    background: #4a7cff; color: white;
+    border: none; border-radius: 30px;
+    cursor: pointer; font-size: 14px; font-weight: 600;
+    transition: 0.3s;
+}
+.lang-btn:hover { background: #6b92ff; }
+
+/* Dropdown القوائم */
+.lang-list {
+    display: none;
+    position: absolute;
+    right: 0;
+    background: #4a7cff;
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+    border-radius: 10px;
+    min-width: 100px;
+    z-index: 100;
+    top: 100%; /* وضع القائمة المنسدلة أسفل الزر */
+    margin-top: 5px; /* مسافة صغيرة أسفل الزر */
+}
+.lang-list li {
+    padding: 5px 12px;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+}
+.lang-list li:hover {
+    background: #6b92ff;
+}
+
+/* --- Media Query for Tablets and smaller (e.g., max-width: 900px) --- */
+@media (max-width: 900px) {
+    .nav-bar {
+        /* زيادة العرض ليناسب الشاشات الصغيرة بشكل أفضل */
+        width: 85%;
+        padding: 10px 20px;
+    }
+}
+
+/* --- Media Query for Mobile Phones (e.g., max-width: 600px) --- */
+@media (max-width: 600px) {
+    .nav-bar {
+        /* اجعل شريط التنقل يملأ عرض الشاشة تقريباً */
+        width: 95%;
+        padding: 8px 15px;
+        /* تصغير الزوايا الدائرية قليلاً */
+        border-radius: 40px; 
+        top: 10px; /* تقليل المسافة من الأعلى */
+    }
+
+    /* تصغير حجم الشعار ليلائم شاشة الهاتف */
+    .logo {
+        font-size: 18px;
+        margin-right: 15px;
+    }
+
+    /* تجميع العناصر في سطر واحد قد يصبح ضيقًا */
+    .nav-links-wrapper {
+        /* السماح للعناصر بالتغليف إذا لم تتسع (اختياري) */
+        flex-wrap: wrap; 
+        justify-content: flex-end; /* لضمان بقائها على اليمين */
+    }
+
+    /* تصغير حجم رابط About Us */
+    .about-link {
+        font-size: 10px;
+        margin-right: 10px;
+    }
+
+    /* تصغير حجم زر اللغة */
+    .lang-btn {
+        padding: 6px 15px;
+        font-size: 12px;
+    }
+
+    /* تعديل موقع القائمة المنسدلة لتبقى تحت الزر */
+    .lang-list {
+        min-width: 80px;
+        right: 0; 
+    }
+}
+
+/* TYPING */.typing-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+    margin-bottom: 30px;
+
+    padding: 0 40px;       /* ← المسافة من اليمين واليسار */
+    width: 100%;
+    box-sizing: border-box;
+
+    height: auto;
+    min-height: 50px;
+}
+.typing-text {
+    max-width: 90vw;   /* يمنع خروج النص خارج الشاشة */
+}
+
+
+.typing-text {
+    font-family: "Poppins";
+    font-size: clamp(22px, 4vw, 38px);  /* يصبح Responsive */
+    font-weight: 700;
+    color: #fff;
+    border-right: 3px solid #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0ch;
+    animation: typing 3s steps(23) infinite alternate, blink 0.7s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0ch; }
+    to { width: 25ch; }
+}
+
+@keyframes blink {
+    0%,50%,100% { border-color: #fff; }
+    25%,75% { border-color: transparent; }
+}
+
+/* SWITCH TEXT */
+.switch-container {
+  display: flex; justify-content: space-between; align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  /* margin-right:100px ;
+  margin-left:100px ; */
+  margin: 60px 0;            /* يترك مسافة فوق وتحت */
+  position: relative;
+  height: 40px;              /* ارتفاع ثابت للتأكد أن النصوص لا تحرك العناصر */
+}
+
+/* النصوص */
+.switch-text {
+  position: absolute;
+  font-family: "Cairo";
+  font-size: clamp(16px, 2.5vw, 22px);   /* يتغير حسب الشاشة */
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  animation: fadeSwitch 8s infinite;
+}
+
+.switch-text.text1 { animation-delay: 0s; }
+.switch-text.text2 { animation-delay: 4s; }
+
+@keyframes fadeSwitch {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  40% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 0; }
+}
+/* CARDS SECTION */
+.cards-section {
+    margin-top: 5%;
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    color: white;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #4a7cff;
+}
+
+.card i {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #4a7cff;
+}
+
+.card h3 {
+    font-family: "Poppins";
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.card p {
+    font-family: "Cairo";
+    font-size: 15px;
+    opacity: 0.85;
+}
+.spinner {
+ width: 44px;
+ height: 44px;
+ animation: spinner-y0fdc1 2s infinite ease;
+ transform-style: preserve-3d;
+ margin-top: 100px;
+}
+
+.spinner > div {
+ background-color: rgba(0,77,255,0.2);
+ height: 100%;
+ position: absolute;
+ width: 100%;
+ border: 2px solid #004dff;
+}
+
+.spinner div:nth-of-type(1) {
+ transform: translateZ(-22px) rotateY(180deg);
+}
+
+.spinner div:nth-of-type(2) {
+ transform: rotateY(-270deg) translateX(50%);
+ transform-origin: top right;
+}
+
+.spinner div:nth-of-type(3) {
+ transform: rotateY(270deg) translateX(-50%);
+ transform-origin: center left;
+}
+
+.spinner div:nth-of-type(4) {
+ transform: rotateX(90deg) translateY(-50%);
+ transform-origin: top center;
+}
+
+.spinner div:nth-of-type(5) {
+ transform: rotateX(-90deg) translateY(50%);
+ transform-origin: bottom center;
+}
+
+.spinner div:nth-of-type(6) {
+ transform: translateZ(22px);
+}
+
+@keyframes spinner-y0fdc1 {
+ 0% {
+  transform: rotate(45deg) rotateX(-25deg) rotateY(25deg);
+ }
+
+ 50% {
+  transform: rotate(45deg) rotateX(-385deg) rotateY(25deg);
+ }
+
+ 100% {
+  transform: rotate(45deg) rotateX(-385deg) rotateY(385deg);
+ }
+}
+
+
+.containerA {
+
+    display: grid;
+    grid-template-columns: 100%;
+    width: 100%;
+
+    margin: 0;
+    padding: 0; 
+}
+
+
+.cont-X, .cont-Y, .cont-Z {
+   
+    display: grid;
+    grid-template-columns: 50% 50%;
+    
+   
+    height: 90vh;
+
+    border: 1px solid #ccc;
+    
+    
+    --color: rgba(114, 114, 114, 0.3);
+    background-color: rgba(0, 4, 31, 0.9);
+    background-image: 
+     
+        linear-gradient(0deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%, transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%, transparent),
+    
+        linear-gradient(90deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%, transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%, transparent);
+    background-size: 55px 55px;
+}
+
+
+.inner-item {
+    padding: 10px;
+
+}
+
+
+.grid-layout {
+
+    display: grid;
+    padding: 20px;
+    
+
+    grid-template-areas: 
+        "logo"   
+        "title"  
+        "card1"   
+        "card2"; 
+    
+  
+    grid-template-columns: 1fr; 
+    
+
+    grid-template-rows: auto auto 1fr 1fr; 
+    gap: 15px; 
+}
+
+.cont-Y{
+        grid-template-areas: 
+        "solution"
+        "problem"
+
+        ; 
+    
+  
+}
+.item-logo {
+    grid-area: logo;
+    width: 50px;
+    height: 50px;
+
+}
+
+.item-title {
+    grid-area: title; 
+
+    margin: 0;
+}
+
+.card-1 {
+    grid-area: card1;
+}
+
+.card-2 {
+    grid-area: card2; 
+}
+.profile-image{
+    color: #004dff;
+    width: 50px;
+    margin-left: 120px;
+    margin-top: 70px;
+}
+
+/* From Uiverse.io by kennyotsu */ 
+.cardB {
+  /* color used to softly clip top and bottom of the .words container */
+    margin-left: 25vh;
+}
+.loader {
+  color: rgb(0, 0, 0);
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 25px;
+  -webkit-box-sizing: content-box;
+  box-sizing: content-box;
+  height: 40px;
+  padding: 10px 10px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  border-radius: 8px;
+}
+
+.words {
+  overflow: hidden;
+  position: relative;
+}
+.words::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    var(--bg-color) 10%,
+    transparent 30%,
+    transparent 70%,
+    var(--bg-color) 90%
+  );
+  z-index: 20;
+}
+
+.word {
+
+  display: block;
+  height: 100%;
+  padding-left: 6px;
+  color: #004dff;
+  animation: spin_4991 4s infinite ease-in-out;
+}
+
+@keyframes spin_4991 {
+ 
+    0%, 45% {
+        transform: translateY(0%);
+    }
+
+  
+    55% {
+        transform: translateY(-102%);
+    }
+    
+    60%, 100% {
+        transform: translateY(-100%);
+    }
+}
+/* From Uiverse.io by Yaya12085 */ 
+.cardC {
+  background:  rgba(0, 4, 31, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 20px 30px -20px rgba(5, 5, 5, 0.24);
+  margin-left: 50px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  grid-gap: 1rem;
+  gap: 1rem;
+}
+.header .image_5{
+    height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNaKVBc1mPhpumogDiSPiSoguxho6zSiXIRA&s);
+  background-size: cover;
+  background-position: center; 
+}
+.header .image_4{
+    height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(data:image/jpeg;base64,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);
+  background-size: cover;
+  background-position: center; 
+}
+.header .image_3{
+    height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(data:image/jpeg;base64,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);
+  background-size: cover;
+  background-position: center; 
+}
+.header .image_2{
+    height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(data:image/jpeg;base64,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);
+  background-size: cover;
+  background-position: center; 
+}
+.header .image_1{
+  height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(data:image/jpeg;base64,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);
+  background-size: cover;
+  background-position: center; 
+}
+.header .image {
+  height: 4rem;
+  width: 4rem;
+  border-radius: 9999px;
+  object-fit: cover;
+  background-image: url(https://previews.123rf.com/images/szefei/szefei1306/szefei130600003/20020580-indian-man-young-good-looking-indian-people-smiling-standing-isolated-on-white-background.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+
+.stars {
+  display: flex;
+  justify-content: center;
+  grid-gap: 0.125rem;
+  gap: 0.125rem;
+  color:yellow;
+}
+
+.stars svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.name {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  --tw-text-opacity: 1;
+  color: white;
+}
+
+.message {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  margin-top: 1rem;
+  color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .cont-X, .cont-Y, .cont-Z {
+        height: 80vh;
+    }
+    
+    .cardB {
+        margin-left: 15vh;
+    }
+    
+    .cardC {
+        margin-left: 30px;
+        max-width: 450px;
+    }
+}
+
+@media (max-width: 992px) {
+    .containerA {
+        grid-template-columns: 100%;
+    }
+    
+    .cont-X, .cont-Y, .cont-Z {
+        grid-template-columns: 100%;
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .cardB {
+        margin-left: 30vh;
+    }
+    
+    .cardC {
+        margin-left: 20px;
+        max-width: 400px;
+        padding: 1.5rem;
+    }
+    
+    .profile-image {
+        margin-left: 80px;
+        margin-top: 50px;
+    }
+}
+
+@media (max-width: 768px) {
+    .grid-layout {
+        
+        padding: 15px;
+        grid-template-areas: 
+            "logo"
+            "title"
+            "card1"
+            "card2";
+        grid-template-rows: auto auto 1fr 1fr;
+        gap: 12px;
+    }
+    .cont-Y{
+        grid-template-areas: 
+        "solution"
+        "problem"
+        
+        ; 
+    
+  
+}
+    .cont-X, .cont-Y, .cont-Z {
+        background-size: 40px 40px;
+    }
+    
+    .cardB {
+        margin-left: 5vh;
+    }
+    
+    .cardC {
+        margin-left: 15px;
+        max-width: 350px;
+        padding: 1.2rem;
+    }
+    
+    .profile-image {
+        margin-left: 50px;
+        margin-top: 30px;
+        width: 40px;
+    }
+    
+    .loader {
+        font-size: 20px;
+        height: 35px;
+    }
+    
+    .header .image {
+        height: 3rem;
+        width: 3rem;
+    }
+    
+    .name {
+        font-size: 1rem;
+    }
+}
+@media (max-width: 576px) {
+    .grid-layout {
+        padding: 10px;
+        grid-template-areas: 
+            "logo"
+            "title"
+            "card1"
+            "card2";
+        grid-template-rows: auto auto 1fr 1fr;
+        gap: 10px;
+    }
+    
+    /* تخطيط جديد لـ cont-Y يجعل الحل فوق المشكلة */
+    .cont-Y {
+        display: grid;
+        grid-template-areas: 
+                  "problem"
+            "solution"
+  ;
+        grid-template-rows: 50vh 50vh;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        height: 100vh;
+    }
+    
+    /* تعريف مناطق الـ grid لـ cont-Y */
+    .cont-Y .solutions-panel {
+        grid-area: solution;
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+    
+    .cont-Y .grid-layout {
+        grid-area: problem;
+        height: 100%;
+    }
+    
+    .cont-X, .cont-Y, .cont-Z {
+        background-size: 30px 30px;
+    }
+    
+    .cardB {
+        margin-left: 2vh;
+    }
+    
+    .cardC {
+        margin-left: 10px;
+        margin-right: 10px;
+        max-width: 100%;
+        padding: 1rem;
+    }
+    
+    .profile-image {
+        margin-left: 20px;
+        margin-top: 20px;
+        width: 35px;
+    }
+    
+    .loader {
+        font-size: 18px;
+        height: 30px;
+        padding: 8px;
+    }
+    
+    .header {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+    }
+    
+    .header .image {
+        height: 2.5rem;
+        width: 2.5rem;
+    }
+    
+    .name {
+        font-size: 0.9rem;
+    }
+    
+    .message {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+    
+    .stars svg {
+        height: 0.8rem;
+        width: 0.8rem;
+    }
+    
+    /* تحسينات إضافية لـ solutions-panel في التخطيط الجديد */
+    .cont-Y .solutions-panel {
+        border-radius: 0;
+        box-shadow: none;
+        border: 1px solid #2d3748;
+    }
+    
+    .cont-Y .solution-body {
+        padding: 15px;
+        height: calc(100% - 80px);
+        overflow-y: auto;
+    }
+    
+    .cont-Y .solution-header {
+        padding: 15px;
+    }
+}
+@media (max-width: 400px) {
+    .grid-layout {
+        padding: 8px;
+        gap: 8px;
+    }
+    
+    .cont-X, .cont-Y, .cont-Z {
+        background-size: 25px 25px;
+    }
+    
+    .cardB {
+        margin-left: 1vh;
+    }
+    
+    .cardC {
+        padding: 0.8rem;
+    }
+    
+    .profile-image {
+        margin-left: 15px;
+        margin-top: 15px;
+        width: 30px;
+    }
+    
+    .loader {
+        font-size: 16px;
+        height: 28px;
+        padding: 6px;
+    }
+    
+    .word {
+        padding-left: 4px;
+    }
+}
+
+/* تحسينات للشاشات الكبيرة جداً */
+@media (min-width: 1600px) {
+    .containerA {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+    
+    .cont-X, .cont-Y, .cont-Z {
+        height: 95vh;
+    }
+    
+    .cardC {
+        max-width: 600px;
+    }
+}
+
+/* تحسينات للأجهزة التي تستخدم اللمس */
+@media (hover: none) and (pointer: coarse) {
+    .cardC {
+        border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    .inner-item {
+        padding: 15px 10px;
+    }
+}
+
+/* تحسينات للتوجه (orientation) */
+@media (max-height: 600px) and (orientation: landscape) {
+    .cont-X, .cont-Y, .cont-Z {
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .grid-layout {
+        grid-template-rows: auto auto auto auto;
+    }
+    
+    .profile-image {
+        margin-top: 20px;
+    }
+}
+
+/* دعم للأجهزة ذات الشاشات الداكنة */
+@media (prefers-color-scheme: dark) {
+    .cont-X, .cont-Y, .cont-Z {
+        --color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* تحسينات للأداء على الأجهزة الضعيفة */
+@media (prefers-reduced-motion: reduce) {
+    .word {
+        animation: none;
+    }
+    
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+/* --- الأنماط الأساسية (خارج Media Queries) --- */
+
+.solution-wrapper {
+    /* ... (الأنماط الموجودة) ... */
+    
+    /* تثبيت الارتفاع على 100% من مساحة الـ inner-item المتاحة */
+    height: 100%; 
+    
+    /* ضمان أن تكون حاوية الحلول نسبية */
+    position: relative; 
+}
+
+.solution-box-content {
+    /* هذا العنصر هو الحل، يجب أن يكون مطلقًا ليغطي 100% من الأب (.solution-wrapper) */
+    position: absolute; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    
+    
+    height: 100%; 
+    
+    
+    overflow-y: auto; 
+    
+    /* ... (بقية أنماط solution-box-content) ... */
+}
+
+/* لتوسيط محتوى الحل الداخلي (H1 والنص) */
+.solution-box-content .solution {
+    width: 90%;
+    height: 100%; 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+@media (max-width: 992px) {
+    .cont-X, .cont-Y, .cont-Z {
+        grid-template-columns: 100%;
+        grid-template-rows: 70vh 100vh; 
+        height: auto;
+        min-height: auto;
+    }
+    .inner-item {
+        height: 100%; 
+    }
+    
+
+}
+/* تحديث الـ Cards لإضافة تأثير Hover */
+.cardC {
+  background: rgba(0, 4, 31, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 25px 25px rgba(0, 0, 0, 0.25);
+  padding: 2rem;
+  max-width: 500px;
+  border-radius: 10px;
+  box-shadow: 0 20px 30px -20px rgba(5, 5, 5, 0.24);
+  margin-left: 50px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+/* تأثير Hover للـ Card */
+.cardC:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 40px -20px rgba(5, 5, 5, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* المربع الأبيض الذي يظهر عند Hover */
+.cardC::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -100%;
+  transform: translateY(-50%);
+  width: 300px;
+  height: 200px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.5s ease;
+  z-index: 10;
+  opacity: 0;
+}
+
+.cardC:hover::after {
+  right: -320px;
+  opacity: 1;
+}
+
+
+/* تحسينات للـ Header عند Hover */
+.cardC:hover .header .image {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+
+.cardC:hover .stars svg {
+  transform: scale(1.2);
+  transition: transform 0.3s ease;
+}
+
+/* تأثير إضافي للنص */
+.cardC:hover .message {
+  color: #bbdefb;
+  transition: color 0.3s ease;
+}
+
+/* Responsive Design للتأثيرات */
+@media (max-width: 1200px) {
+  .cardC::after {
+    width: 250px;
+    height: 180px;
+  }
+  
+
+  
+  .cardC:hover::after {
+    right: -270px;
+  }
+  
+
+}
+
+
+
+/* --- الأنماط التي قدمتها مع التعديل على .solution-box-content لتجنب تعارض الـ H1 --- */
+.solution-wrapper {
+    /* هذه الحاوية تشغل مساحة الـ 50% الفارغة */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; /* مهم لوضع الحلول فوق بعضها */
+    overflow: hidden;
+
+}
+
+.solution-box-content {
+    /* التنسيق المشترك للحلول */
+    position: absolute; /* وضعهم فوق بعضهم البعض */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+    background: #1a1f3d;
+    border: 1px solid #2d3748;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.solution-box-content.active {
+   
+    opacity: 1;
+    visibility: visible;
+}
+
+/* الأنماط الإضافية التي قدمتها */
+.solution {
+    width: 80%;
+    
+    margin: 0 auto; /* توسيط العنصر داخل solution-box-content */
+        margin-left: 10%;
+}
+.Solution-title{
+    color: #00d4aa;
+    font-size: 1.8em;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 300;
+}
+
+.feature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    border-left: 3px solid #004dff;
+    transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.feature-bullet {
+    color: #004dff;
+    font-size: 0.8em;
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.feature-text {
+    color: #e2e8f0;
+    line-height: 1.5;
+    font-size: 0.80em;
+}
+
+.feature-text strong {
+    color: #00d4aa;
+}
+
+.performance-metric {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 212, 170, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(0, 212, 170, 0.3);
+}
+
+.metric-text {
+    color: #00d4aa;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+/* Solution Indicator في الـ Cards */
+.solution-indicator {
+    margin-top: 15px;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.cardC:hover .solution-indicator {
+    opacity: 1;
+}
+
+.hover-text {
+    color: #00d4aa;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+
+.performance-overview {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 5%; /* مسافة داخلية */
+    color: #ffffff; 
+    font-family: sans-serif; 
+}
+.performance-overview-section {
+     background:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.85), rgba(0, 4, 31, 0.9), rgba(0, 0, 0, 0.95)),
+        radial-gradient(circle at center top, rgba(20, 60, 255, 0.35), rgba(0, 0, 0, 0) 65%),
+        url("Gemini_Generated_Image_rhm9y6rhm9y6rhm9.png") no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    flex-shrink: 0; /* منعها من الانكماش */
+    margin-inline-end: 40px; /* مسافة عن الجانب الآخر */
+}
+.metric-card {
+    background: url('img.png') no-repeat center center / cover; 
+    background-image: linear-gradient(rgba(13, 17, 23, 0.7), rgba(13, 17, 23, 0.7)), url('img.png');
+    background-size: cover; 
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    min-width: 200px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* يمكنك إضافة transition للتأثيرات عند التحويم */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.metric-card:hover {
+    transform: translateY(-5px); /* رفع البطاقة عند المرور فوقها */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+.metric-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #4a90e2; /* لون أزرق مميز للأرقام */
+    margin-bottom: 5px;
+}
+.metric-number::after {
+    content: '+'; /* لإضافة علامة الزائد بعد الرقم */
+}
+.metric-card:nth-child(3) .metric-number::after {
+    content: '+';
+}
+/* تصميم النص تحت الرقم */
+.metric-label {
+    font-size: 1.1rem;
+    color: #b0b8c4;
+    margin: 0;
+}
+/* تنسيق قسم التحليلات (الجانب الأيمن) */
+.analytics-section {
+    flex-grow: 1;
+    max-width: 50%;
+}
+.section-tag {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 30px 0;
+}
+.trusted-by p {
+    color: #b0b8c4;
+    font-size: 1rem;
+    margin-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* خط فاصل */
+    padding-bottom: 10px;
+}
+/* تنسيق أسماء العلامات التجارية */
+.brand-logos {
+    display: flex;
+    gap: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #4a90e2; /* لون العلامات التجارية */
+}
+/* إخفاء العلامة "Trusted by Leading Brands" في الصورة - هذا جزء إضافي للتصميم */
+.brand-logos .brand {
+    opacity: 0.7; /* لتبدو أفتح قليلاً كما في الصورة */
+}
+.brand-logos .brand:hover {
+    opacity: 1;
+    cursor: default;
+}
+/* تعديل خاص لبطاقة سنوات الخبرة لعدم وجود علامة + */
+.metric-card:nth-child(3) .metric-number::after {
+    content: '+'; /* حسب الصورة، أضفنا + */
+}
+.stats-section {
+    display: flex;
+    gap: 25px;
+    padding: 40px;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.card {
+    width: 300px;
+    background: #081325;
+    padding: 25px;
+    border-radius: 20px;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    min-height: 250px; /* Ensure consistent height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+/* Card 1 Curve */
+.curve {
+    width: 100%;
+    height: 100px;
+    background: linear-gradient(135deg,#1343b6,#0d1b33);
+    border-radius: 15px;
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+}
+.curve-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    width: 100%;
+    z-index: 2; /* Ensure text is above the curve */
+}
+/* Gauge Meter (Modified to start from left and fill 80%) */
+.gauge {
+    width: 160px;
+    height: 80px;
+    background: #0c162b;
+    border-radius: 160px 160px 0 0;
+    margin: auto;
+    position: relative;
+    overflow: hidden;
+}
+.gauge-fill {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right,#255df3,#00d1ff); 
+    transform-origin: center bottom !important;
+    
+    transform: rotate(120deg); 
+    transition: transform 1.4s ease;
+}
+.gauge-cover {
+    width: 120px;
+    height: 60px;
+    background: #081325;
+    border-radius: 120px 120px 0 0;
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+.bar-chart {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 15px;
+    align-items: flex-end;
+    width: 100%;
+    height: 120px; 
+}
+.bar {
+    width: 18%;
+    background: linear-gradient(#2b6ef2,#0ea4ff);
+    height: 0; /* Start at 0 for animation */
+    border-radius: 10px;
+    transition: height 1.5s ease;
+    position: relative;
+}
+.bar-label {
+    position: absolute;
+    bottom: -20px; /* Position below the bar */
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.card h3 {
+    margin-top: 12px;
+    font-size: 18px;
+}
+.card p {
+    font-size: 14px;
+    opacity: .8;
+    margin-top: 5px;
+}
+
+/* Animation trigger */
+.stats-section.animated .curve {
+    background: linear-gradient(135deg,#2b6ef2,#00d1ff); /* Change color on animation */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .stats-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    .card {
+        width: 90%;
+        max-width: 350px;
+    }
+}
+
+.line-chart-container {
+ width: 100%;
+ height: 120px; 
+ margin: 10px auto 25px auto;
+ position: relative;
+ padding: 10px;
+ background: #0c162b; 
+ border-radius: 15px; 
+ overflow: hidden; 
+box-shadow: inset 0 0 15px rgba(0,0,0,0.3); 
+}
+
+.line-chart {
+ position: relative;
+width: 100%;
+height: 100%; 
+ background-image: 
+ radial-gradient(circle at center, rgba(255,255,255,0.05) 1px, transparent 1px);
+ background-size: 20px 20px; 
+background-position: center center;
+}
+
+.chart-fill {
+    fill: url(#area-gradient); /* استخدام التدرج اللوني المعرف في SVG */
+    opacity: 0.7;
+    transition: all 0.5s ease-in-out;
+}
+
+/* نمط خط المنحنى (Stroke Line) */
+.chart-stroke {
+    stroke: url(#line-gradient); /* استخدام التدرج اللوني المعرف في SVG */
+    stroke-width: 3;
+    fill: none; /* لمنع التعبئة */
+    filter: drop-shadow(0 0 5px #00d1ff); /* إضافة توهج للخط */
+    transition: all 0.5s ease-in-out;
+}
+
+/* إزالة الأنماط القديمة التي قد تتعارض */
+.metric-card:nth-child(2) .metric-number::after {
+content: '%';
+}
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+/* الشاشات المتوسطة (تابلت) */
+@media (max-width: 992px) {
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr); /* صفّين × عمودين */
+        gap: 20px;
+    }
+
+    .analytics-section {
+        text-align: center;
+        padding: 0 20px;
+    }
+}
+
+/* الشاشات الصغيرة (الهاتف) */
+@media (max-width: 600px) {
+    .performance-overview {
+        padding: 20px 10px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: 1fr; /* بطاقة فوق بطاقة */
+        gap: 15px;
+    }
+
+    .metric-card {
+        padding: 15px 10px;
+        text-align: center;
+    }
+
+    .metric-number {
+        font-size: 28px; /* تصغير الرقم على الهاتف */
+    }
+
+    .analytics-section h2.section-title {
+        font-size: 24px;
+        line-height: 33px;
+    }
+
+    .brand-logos {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .brand {
+        font-size: 14px;
+        padding: 5px 10px;
+    }
+}
+.footer {
+    background: #0a1324;
+    padding: 60px 0 20px;
+    color: #ffffff;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.footer-logo {
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.footer-desc {
+    margin: 15px 0;
+    color: #b7c1d4;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 420px;
+}
+
+.footer-socials {
+    margin-top: 10px;
+    display: flex;
+    gap: 12px;
+}
+
+.footer-socials .social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-size: 18px;
+}
+
+
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    color: #7d8ba3;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .footer-desc {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .footer-socials {
+        justify-content: center;
+    }
+}
+
+
+
+</style>
+</head>
+<body>
+<section id="sectionA">
+    <nav class="nav-bar">
+    <div class="logo">CS <span>Market</span></div>
+
+    <div class="nav-links-wrapper" style="display: flex; align-items: center;">
+        
+        <a href="#about" class="about-link">ABOUT US</a>
+
+        <div class="lang-wrapper">
+            <button class="lang-btn">English ▼</button>
+            <ul class="lang-list">
+                <li data-lang="en">English</li>
+                <li data-lang="fr">Français</li>
+                <li data-lang="ar">Arabic</li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+    <div class="typing-container">
+        <div class="typing-text">CARDINAL SYSTEM of MARKET</div>
+    </div>
+
+
+<center>
+    <div class="switch-container">
+        <div class="switch-text text1">
+            All markets united in a single intelligent ecosystem.
+        </div>
+        <div class="switch-text text2">
+            A complete commercial platform integrating smart POS, a full mobile ecosystem for merchants, customers, couriers, and wholesalers—building Algeria’s largest connected trade network powered by modern technology and AI.
+        </div>
+    </div>
+</center>
+
+
+    <CENter>
+<div class="spinner">
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+</div>
+    </CENter>
+
+    <div class="cards-section">
+        <div class="card">
+            <i class="fa-solid fa-desktop"></i>
+            <h3>Point of Sale System (POS)</h3>
+            <p>Inventory management - Invoices - Sales - Multiple branches - Smart reports - Language support - Modern and fast interface.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-mobile-screen"></i>
+            <h3>Business App</h3>
+            <p>Buying and selling, store management from phone, order tracking, social communication system, live streaming for product display.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-truck-fast"></i>
+            <h3>Delivery System</h3>
+            <p>Support for delivery workers with motorcycles, cars, bicycles, and walking. Order selection by area.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-store"></i>
+            <h3>Wholesalers</h3>
+            <p>Special section for managing goods, prices, orders, and supplying products to shops and small stores.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-star"></i>
+            <h3>Achievements System</h3>
+            <p>Titles and level progression for sellers, consumers, and delivery workers to increase activity and motivation.</p>
+        </div>
+        <div class="card">
+            <i class="fa-solid fa-comments"></i>
+            <h3>Social Communication</h3>
+            <p>Adding friends - Chat - Content sharing - Live streaming - Interaction between consumers and merchants.</p>
+        </div>
+    </div>
+    <div class="containerA">
+        <div class="cont-X">
+        <div class="inner-item grid-layout" style="background-color: azure;">
+            <div class="item-logo">
+                    <div class="icon-cart-box">
+                        
+                    </div>
+            </div>
+            <h3 class="item-title">
+                <div class="cardB">
+  <div class="loader">
+    <p>Sellers’</p>
+    <div class="words">
+      <span class="word">Problems</span>
+      <span class="word">Solusions</span>
+
+    </div>
+  </div>
+</div>
+            </h3>
+            <div class="item-card card-1"id="trigger-card-1"><!-- From Uiverse.io by Yaya12085 --> 
+<div class="cardC">
+        <div class="header">
+          <div class="image"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">M.Kader</p>
+          </div>
+        </div>
+
+        <p class="message">
+Slow and heavy POS system, difficult to use
+        </p>
+</div></div>
+            <div class="item-card card-2"id="trigger-card-2"><!-- From Uiverse.io by Yaya12085 --> 
+<div class="cardC">
+        <div class="header">
+          <div class="image_1"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">F.Ousama</p>
+          </div>
+        </div>
+
+        <p class="message">
+Lack of organization and product spoilage due to traditional inventory management.
+
+        </p>
+</div></div>
+        </div>
+        
+        <div class="inner-item solution-wrapper" style="margin: 0; padding: 0;">
+        
+        <div class="solution first solution-box-content" id="solution-content-1" >
+             <h1 class="Solution-title" >The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Fast & Lightweight POS:</strong> Specially developed point-of-sale system optimized for speed and performance</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Intuitive Interface:</strong> User-friendly design that requires minimal training</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Real-time Operations:</strong> Instant processing of sales and purchase transactions</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Automatic Updates:</strong> Regular system updates to prevent technical issues and security vulnerabilities</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Instant Reporting:</strong> Real-time sales reports, inventory tracking, and financial analytics</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Offline Capability:</strong> System continues to function during internet outages</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Multi-device Support:</strong> Compatible with tablets, smartphones, and desktop computers</span>
+    </div>
+</div>
+        </div>
+        
+        <div class="solution second solution-box-content" id="solution-content-2">
+             <h1 class="Solution-title">The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Automated Inventory Tracking:</strong> Real-time monitoring of stock levels across all locations</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Expiry Alert System:</strong> Automated notifications for products approaching expiration dates</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Precision Stock Control:</strong> Accurate tracking of individual items with batch numbers and expiry dates</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Smart Reordering:</strong> Automated purchase suggestions based on sales trends and stock levels</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Category Management:</strong> Organized product categorization for easy management</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Waste Reduction Analytics:</strong> Reports identifying patterns in product spoilage</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Multi-location Sync:</strong> Synchronized inventory across physical stores and warehouses</span>
+    </div>
+</div>
+        </div>
+    </div>
+       </div>
+        <div class="cont-Y" >
+                    <div class="inner-item solution-wrapper" style="margin: 0; padding: 0;">
+                  <div class="solution first solution-box-content" id="solution-content-1Y" >
+             <h1 class="Solution-title" >The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Pre-order System:</strong> Mobile app allowing customers to order in advance</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Connected Online Stores:</strong> Integration with physical store inventories</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Flexible Pickup Options:</strong> Choose between store pickup or home delivery</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Queue Management:</strong> Real-time queue status and estimated waiting times</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Express Checkout:</strong> Dedicated counters for pre-ordered items</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Time Slot Booking:</strong> Reserve specific pickup times to avoid crowds</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Digital Payment:</strong> Contactless payment options for faster processing</span>
+    </div>
+</div>
+        </div>
+                <div class="solution second solution-box-content" id="solution-content-2Y">
+             <h1 class="Solution-title">The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Advanced Search System:</strong> Powerful search with filters for specific product attributes</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Supplier Comparison:</strong> Side-by-side comparison of products and suppliers</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Availability Alerts:</strong> Automatic notifications when requested items become available</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Wishlist Feature:</strong> Save searches for hard-to-find products</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Supplier Network:</strong> Access to extensive network of suppliers and specialty stores</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Product Request System:</strong> Ability to request specific products from suppliers</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Marketplace Integration:</strong> Single platform connecting multiple sellers and suppliers</span>
+    </div>
+</div>
+        </div>
+        </div>
+                    <div class="inner-item grid-layout" style="background-color: azure;">
+            
+                <div class="item-logo">
+                    <div class="icon-cart-box">
+                        
+                    </div>
+            
+            </div>
+            <h3 class="item-title">
+                <h3 class="item-title">
+                <div class="cardB">
+  <div class="loader">
+    <p>Consumers</p>
+    <div class="words">
+      <span class="word">Problems</span>
+      <span class="word">Solusions</span>
+
+    </div>
+  </div>
+</div>
+            </h3>
+            </h3>
+
+            <div class="item-card card-1" id="trigger-card-1Y"><div class="cardC">
+        <div class="header">
+          <div class="image_2"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">S.AMEL</p>
+          </div>
+        </div>
+
+        <p class="message">
+Long queues in stores
+        </p>
+</div></div>
+            <div class="item-card card-2" id="trigger-card-2Y">
+                <div class="cardC">
+        <div class="header">
+          <div class="image_3"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">H.Amin</p>
+          </div>
+        </div>
+        <p class="message">
+Difficulty finding certain or rare products
+        </p>
+</div>
+            </div>
+        </div>
+        </div>
+        <div class="cont-Z">
+        <div class="inner-item grid-layout" style="background-color: azure;">
+            <div class="item-logo">
+                    <div class="icon-cart-box">
+                        
+                    </div>
+            </div>
+            <h3 class="item-title">
+                <div class="cardB">
+  <div class="loader">
+    <p>Suppliers</p>
+    <div class="words">
+      <span class="word">Problems</span>
+      <span class="word">Solusions</span>
+
+    </div>
+  </div>
+</div>
+            </h3>
+            <div class="item-card card-1" id="trigger-card-1Z"><!-- From Uiverse.io by Yaya12085 --> 
+<div class="cardC">
+        <div class="header">
+          <div class="image_4"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">S.Issa</p>
+          </div>
+        </div>
+
+        <p class="message">
+No unified system to manage goods
+        </p>
+</div></div>
+            <div class="item-card card-2" id="trigger-card-2Z"><!-- From Uiverse.io by Yaya12085 --> 
+<div class="cardC">
+        <div class="header">
+          <div class="image_5"></div>
+          <div>
+            <div class="stars">
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+              <svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+              </svg>
+            </div>
+            <p class="name">H.Norddin</p>
+          </div>
+        </div>
+
+        <p class="message">
+Delays in delivery and poor coordination with delivery workers
+        </p>
+</div></div>
+        </div>
+        
+        <div class="inner-item solution-wrapper" style="margin: 0; padding: 0;" >
+                  <div class="solution first solution-box-content" id="solution-content-1Z" >
+             <h1 class="Solution-title" >The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Centralized Management Platform:</strong> Single dashboard to manage all products and operations</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Automated Price Management:</strong> Bulk price updates and promotional pricing tools</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Quantity Control:</strong> Real-time stock level management across all distribution channels</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Instant Distribution Updates:</strong> Synchronized product information with all retailers and distributors</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Performance Analytics:</strong> Sales performance tracking for individual products and categories</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Order Management:</strong> Complete order processing and fulfillment system</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Multi-channel Sync:</strong> Consistent product information across online and offline channels</span>
+    </div>
+</div>
+        </div>
+        
+        <div class="solution second solution-box-content" id="solution-content-2Z">
+             <h1 class="Solution-title">The Solution:</h1>
+<div class="feature-list">
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Integrated Delivery Management:</strong> Comprehensive system managing all delivery personnel and vehicles</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Real-time Route Optimization:</strong> AI-powered route planning for efficient deliveries</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Live Tracking System:</strong> Real-time monitoring of delivery progress and estimated arrival times</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Communication Platform:</strong> Built-in messaging between suppliers, delivery personnel, and customers</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Performance Monitoring:</strong> Tracking delivery efficiency and on-time performance</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Multi-modal Support:</strong> Management of bikers, couriers, and delivery vehicles</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Automated Dispatch:</strong> Intelligent assignment of deliveries based on location and capacity</span>
+    </div>
+    
+    <div class="feature-item">
+        <span class="feature-bullet">▶</span>
+        <span class="feature-text"><strong>Delivery Analytics:</strong> Performance reports and optimization suggestions</span>
+    </div>
+</div>
+        </div>
+        </div> 
+      </div>
+
+    </div>
+</section >
+
+
+
+<section class="performance-overview-section">
+<!-- Performance Overview Section -->
+ <div class="stats-section" id="statsSection">
+    <!-- Card 1 -->
+<div class="card">
+<h3>Adoption Rate</h3>
+<div class="line-chart-container">
+<div class="line-chart">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%">
+<defs>
+<linearGradient id="area-gradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#00d1ff" stop-opacity="1"/>
+<stop offset="100%" stop-color="#255df3" stop-opacity="0.1"/>
+</linearGradient>
+<linearGradient id="line-gradient" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0%" stop-color="#255df3"/>
+<stop offset="100%" stop-color="#00d1ff"/>
+</linearGradient>
+</defs>
+<path class="chart-fill" 
+d="M 0 80 
+                               S 20 60, 30 70 
+                               S 40 40, 50 55 
+                               S 60 30, 70 45 
+                               S 80 20, 90 35 
+                               S 100 40, 100 40 
+                               L 100 100 
+                               L 0 100 Z" 
+                            />
+                        
+                        <path class="chart-stroke" 
+                            d="M 0 80 
+                               S 20 60, 30 70 
+                               S 40 40, 50 55 
+                               S 60 30, 70 45 
+                               S 80 20, 90 35 
+                               S 100 40, 100 40" 
+                            />
+</svg>
+</div>
+</div>
+<div class="metric-number" style="font-size: 2.2rem; margin-top: -10px;">65%</div>
+<p>Growth rate of new merchant sign-ups</p>
+ </div>
+    <!-- Card 2 -->
+    <div class="card">
+        <div class="gauge">
+            <div class="gauge-fill"></div>
+            <div class="gauge-cover"></div>
+        </div>
+        <h3><span id="successCounter">0</span>% Client Success Rate</h3>
+        <p>Join a community of satisfied clients benefiting from our proven excellence.</p>
+    </div>
+    <!-- Card 3 -->
+    <div class="card">
+        <div class="bar-chart">
+            <div class="bar" style="--h:20%" data-year="2026"><div class="bar-label">2026</div></div>
+            <div class="bar" style="--h:40%" data-year="2027"><div class="bar-label">2027</div></div>
+            <div class="bar" style="--h:60%" data-year="2028"><div class="bar-label">2028</div></div>
+            <div class="bar" style="--h:80%" data-year="2029"><div class="bar-label">2029</div></div>
+            <div class="bar" style="--h:100%" data-year="2030"><div class="bar-label">2030</div></div>
+        </div>
+        <h3>Lead the Way</h3>
+        <p>Stay ahead with innovative web designs crafted by Arise.</p>
+    </div>
+</div>
+<section class="performance-overview">
+    <div class="metrics-grid animatable">
+        <div class="metric-card">
+            <div class="metric-number" data-target="50000" data-suffix="" data-speed="1000">0</div>
+            <p class="metric-label">Customers</p>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number" data-target="100" data-suffix="" data-speed="1500">0</div>
+            <p class="metric-label">Project Completed</p>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number" data-target="150000" data-suffix="" data-speed="2000">0</div>
+            <p class="metric-label">avrege income </p>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number" data-target="50" data-suffix="" data-speed="1000">0</div>
+            <p class="metric-label">Team Members</p>
+        </div>
+    </div>
+    <div class="analytics-section animatable">
+        <span class="section-tag">Results & Analytics</span>
+        <h2 class="section-title">Performance Insights and <br> Analytics Overview</h2>
+        <div class="trusted-by">
+            <p>Trusted by Leading Brands</p>
+            <div class="brand-logos">
+                <span class="brand">Synergy</span>
+                <span class="brand">Stellar</span>
+                <span class="brand">Enigma</span>
+                <span class="brand">Spectrum</span>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- قسم التحميل المحدث -->
+<section class="download-section" style="padding: 50px 20px; text-align: center; color: white; font-family: 'Poppins', sans-serif;">
+  <h2 class="section-title" style="font-size: 2.5em; margin-bottom: 15px; color: #eff4f3;">Download Our App</h2>
+  <p class="section-subtitle" style="color: #aaa; margin-bottom: 40px; font-size: 1.1em;">Choose the version that suits your device and check the remaining time for new updates.</p>
+
+  <!-- عداد الوقت -->
+  <div class="countdown-container" style="background: rgba(255, 255, 255, 0.05); padding: 25px; border-radius: 10px; max-width: 600px; margin: 0 auto 40px; border: 1px solid  rgba(255, 255, 255, 0.08); box-shadow: 0 0 15px rgba(255, 255, 255, 0.08);">
+    <h3 style="color: #fff; margin-bottom: 15px; font-size: 1.3em;">Time Remaining for Major Updates</h3>
+    <div id="countdown" class="countdown-timer" style="display: flex; justify-content: center; gap: 20px; font-family: 'Poppins', sans-serif;"></div>
+    <p class="countdown-note" style="color: #aaa; margin-top: 15px;">90 days left until the launch of the new feature set!</p>
+  </div>
+
+  <!-- الشبكة التي تحتوي على بطاقات التحميل -->
+  <div class="download-grid" style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto;">
+    
+    <!-- بطاقة POS -->
+    <div class="download-card business-card" style="
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 30px;
+      text-decoration: none;
+      color: white;
+      text-align: center;
+      transition: 0.3s ease;
+      width: 280px;
+    " onmouseover="this.style.transform='translateY(-7px)'; this.style.background='linear-gradient(135deg, #1a2338, #283851)'; this.style.borderColor='#3b82f6';" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.08)';">
+      <h3 style="color: #00d1ff; margin-bottom: 20px; font-size: 1.4em;">POS Download for Business Owners</h3>
+      
+      <!-- سهمي Windows و Mac -->
+      <div class="platforms-container" style="display: flex; justify-content: space-around; margin-top: 20px;">
+        <div class="platform-group" style="display: flex; flex-direction: column; align-items: center;">
+          <i class="fas fa-desktop" style="font-size: 2.5em; color: #4a7cff; margin-bottom: 10px;"></i>
+          <p style="color: white; font-weight: 500;">Windows</p>
+        </div>
+        <div class="platform-group" style="display: flex; flex-direction: column; align-items: center;">
+          <i class="fab fa-apple" style="font-size: 2.5em; color: #4a7cff; margin-bottom: 10px;"></i>
+          <p style="color: white; font-weight: 500;">Mac</p>
+        </div>
+      </div>
+      <button class="download-btn" style="
+        background: #255df3;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+        margin-top: 20px;
+        width: 100%;
+      " onmouseover="this.style.background='#00a3ff';" 
+         onmouseout="this.style.background='#255df3';">Download</button>
+    </div>
+
+    <!-- بطاقة الزبائن -->
+    <div class="download-card customer-card" style="
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 30px;
+      text-decoration: none;
+      color: white;
+      text-align: center;
+      transition: 0.3s ease;
+      width: 280px;
+    " onmouseover="this.style.transform='translateY(-7px)'; this.style.background='linear-gradient(135deg, #1a2338, #283851)'; this.style.borderColor='#3b82f6';" 
+       onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255, 255, 255, 0.05)'; this.style.borderColor='rgba(255, 255, 255, 0.08)';">
+      <h3 style="color: #00d1ff; margin-bottom: 20px; font-size: 1.4em;">Customer App Version</h3>
+      
+      <!-- سهمي Android و iOS -->
+      <div class="platforms-container" style="display: flex; justify-content: space-around; margin-top: 20px;">
+        <div class="platform-group" style="display: flex; flex-direction: column; align-items: center;">
+          <i class="fab fa-android" style="font-size: 2.5em; color: #4a7cff; margin-bottom: 10px;"></i>
+          <p style="color: white; font-weight: 500;">Android</p>
+        </div>
+        <div class="platform-group" style="display: flex; flex-direction: column; align-items: center;">
+          <i class="fab fa-apple" style="font-size: 2.5em; color: #4a7cff; margin-bottom: 10px;"></i>
+          <p style="color: white; font-weight: 500;">iOS</p>
+        </div>
+      </div>
+      <button class="download-btn" style="
+        background: #255df3;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s;
+        margin-top: 20px;
+        width: 100%;
+      " onmouseover="this.style.background='#00a3ff';" 
+         onmouseout="this.style.background='#255df3';">Download</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- السكربت لعداد الوقت -->
+<script>
+  // حدد التاريخ النهائي (التاريخ الحالي + 90 يومًا)
+  const targetDate = new Date();
+  targetDate.setDate(targetDate.getDate() + 90); // يضيف 90 يوماً من اليوم
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate.getTime() - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    const countdownElement = document.getElementById("countdown");
+
+    if (distance < 0) {
+      // إذا انتهى الوقت
+      clearInterval(timerInterval);
+      countdownElement.innerHTML = "<div class='timer-block' style='background: #0c162b; color: #00d1ff; padding: 15px 20px; border-radius: 8px; min-width: 90px; font-size: 2.5em; font-weight: bold; display: block; line-height: 1; text-align: center;'><span class='timer-value'>Launch!</span></div>";
+      return;
+    }
+
+    // بناء الهيكل الزمني
+    countdownElement.innerHTML = `
+      <div class="timer-block" style="background: #0c162b; color: #00d1ff; padding: 15px 20px; border-radius: 8px; min-width: 90px;">
+        <span class="timer-value" style="font-size: 2.5em; font-weight: bold; display: block; line-height: 1;">${days}</span>
+        <span class="timer-label" style="font-size: 0.9em; color: #aaa; display: block; margin-top: 5px;">day</span>
+      </div>
+      <div class="timer-block" style="background: #0c162b; color: #00d1ff; padding: 15px 20px; border-radius: 8px; min-width: 90px;">
+        <span class="timer-value" style="font-size: 2.5em; font-weight: bold; display: block; line-height: 1;">${hours}</span>
+        <span class="timer-label" style="font-size: 0.9em; color: #aaa; display: block; margin-top: 5px;">hour</span>
+      </div>
+      <div class="timer-block" style="background: #0c162b; color: #00d1ff; padding: 15px 20px; border-radius: 8px; min-width: 90px;">
+        <span class="timer-value" style="font-size: 2.5em; font-weight: bold; display: block; line-height: 1;">${minutes}</span>
+        <span class="timer-label" style="font-size: 0.9em; color: #aaa; display: block; margin-top: 5px;">minut</span>
+      </div>
+      <div class="timer-block" style="background: #0c162b; color: #00d1ff; padding: 15px 20px; border-radius: 8px; min-width: 90px;">
+        <span class="timer-value" style="font-size: 2.5em; font-weight: bold; display: block; line-height: 1;">${seconds}</span>
+        <span class="timer-label" style="font-size: 0.9em; color: #aaa; display: block; margin-top: 5px;">second</span>
+      </div>
+    `;
+  }
+
+  // تشغيل العداد كل ثانية
+  const timerInterval = setInterval(updateCountdown, 1000);
+  // شغل الدالة مرة واحدة مباشرة لتجنب التأخير
+  updateCountdown();
+</script>
+
+</section>
+
+<style>
+    /* ---------------------------------
+    |           FOOTER STYLES          |
+    --------------------------------- */
+    .footer {
+        background: #0D1117; /* لون خلفية داكن (Dark Gray/Blue) */
+        color: #B0B0B0; /* لون نص فاتح للتباين */
+        padding: 60px 0 20px 0;
+        font-family: 'Cairo', sans-serif; /* استخدام خط القاهرة أو أي خط مناسب */
+    }
+
+    .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* تقسيم الشبكة */
+        gap: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* خط فاصل خفيف */
+        padding-bottom: 40px;
+        margin-bottom: 20px;
+    }
+
+    
+
+    .footer-logo {
+        color: #FFFFFF; /* لون الشعار أبيض أو بارز */
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        border-left: 3px solid #007bff; /* لمسة جمالية سريعة */
+        padding-left: 10px;
+        display: inline-block;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-desc {
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+        color: #9AA3AC;
+    }
+
+    /* About Us Styles */
+    .footer-section h3 {
+        color: #FFFFFF;
+        font-size: 18px;
+        margin-bottom: 20px;
+        position: relative;
+        padding-bottom: 5px;
+    }
+
+    .footer-section h3::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 30px;
+        height: 3px;
+        background-color: #007bff; /* خط تزييني بلون أزرق مميز */
+    }
+
+    .about-us-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #9AA3AC;
+    }
+
+    .about-us-text p {
+        margin-bottom: 15px;
+    }
+
+    /* Social Icons */
+    .footer-socials {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .social-link {
+        color: #9AA3AC;
+        font-size: 18px;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        text-decoration: none;
+    }
+
+    .social-link:hover {
+        background-color: #007bff;
+        color: #FFFFFF;
+        border-color: #007bff;
+        transform: translateY(-3px);
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .footer-bottom p {
+        font-size: 13px;
+        color: #666666;
+    }
+
+    /* Media Query for smaller screens */
+    @media (max-width: 768px) {
+        .footer-container {
+            grid-template-columns: 1fr; /* عرض عمودي بالكامل */
+        }
+        .footer-logo {
+            padding-left: 0;
+            border-left: none;
+        }
+        .footer-section h3::after {
+            left: 50%;
+            transform: translateX(-50%); /* توسيط العنوان والخط التزييني */
+        }
+    }
+</style>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h2 class="footer-logo">CS Market</h2>
+            <p class="footer-desc">
+                A smart digital ecosystem connecting merchants, consumers, delivery teams 
+                and wholesalers through modern AI-driven technology.
+            </p>
+            <div class="footer-socials">
+                <a href="#" class="social-link" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link" title="X (Twitter)"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-section about-us">
+            <h3>About Us</h3>
+            <div class="about-us-text">
+                <p>
+                    We are Walid and Mohamed, two friends brought together by a shared passion for technology and innovation. We are the founders of **CS Market**, a project aimed at building a modern, smart platform that seamlessly connects merchants, consumers, delivery workers, and wholesalers.
+                </p>
+                <p>
+                    As web and mobile application developers, we focus on creating fast, simple, and user-friendly digital solutions using the latest technologies. Our mission is to deliver a professional experience and build an integrated commercial ecosystem that serves the Algerian market through innovation and smart systems.
+                </p>
+                <p>
+                    We believe that success comes one step at a time—and that technology is the key to creating a more connected and efficient future.
+                </p>
+            </div>
+        </div>
+
+        </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 CS Market — All rights reserved.</p>
+    </div>
+</footer>
+
+
+</body>
+<script>
+const langBtn = document.querySelector(".lang-btn");
+const langList = document.querySelector(".lang-list");
+
+langBtn.addEventListener("click", () => {
+    langList.style.display = langList.style.display === "block" ? "none" : "block";
+});
+
+langList.querySelectorAll("li").forEach(item => {
+    item.addEventListener("click", () => {
+        langBtn.textContent = item.textContent + " ▼";
+        langList.style.display = "none";
+        // هنا يمكن إضافة كود لتغيير لغة الموقع حسب item.dataset.lang
+    });
+});
+
+// إغلاق الـ dropdown عند النقر خارجها
+document.addEventListener("click", e => {
+    if(!e.target.closest(".lang-wrapper")){
+        langList.style.display = "none";
+    }
+});
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+    // دالة لإظهار الحل المناسب
+    const showSolution = (solutionElement) => {
+        document.querySelectorAll('.solution-box-content')
+            .forEach(el => el.classList.remove('active'));
+
+        if (solutionElement) {
+            solutionElement.classList.add('active');
+        }
+    };
+
+    // ربط كل البطاقات التي تبدأ بـ trigger-card-
+    document.querySelectorAll('[id^="trigger-card-"]').forEach(card => {
+
+        card.addEventListener('mouseenter', () => {
+
+            // مثال: trigger-card-1Y → solution-content-1Y
+            const cardId = card.getAttribute('id');
+            const solutionId = cardId.replace('trigger-card', 'solution-content');
+
+            const solutionElement = document.getElementById(solutionId);
+            showSolution(solutionElement);
+
+        });
+
+    });
+
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const performanceSection = document.querySelector('.performance-overview');
+    // دالة التزايد الرئيسية
+    function animateCounter(counter) {
+        // إيقاف أي عداد سابق لنفس العنصر
+        if (counter.animationFrameId) {
+            cancelAnimationFrame(counter.animationFrameId);
+        }
+        const target = +counter.getAttribute('data-target');
+        const suffix = counter.getAttribute('data-suffix') || '';
+        const duration = +(counter.getAttribute('data-speed') || 2000); // المدة بالملي ثانية (2000 = ثانيتان)
+        let startTime = null;
+        // إرجاع القيمة الحالية إلى الصفر قبل البدء
+        counter.innerText = '0';
+        function step(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const progress = timestamp - startTime;
+            // نسبة التقدم (بين 0 و 1)
+            const timeFraction = Math.min(progress / duration, 1); 
+            // القيمة الحالية التي يتم عرضها
+            const value = Math.floor(timeFraction * target);
+            counter.innerText = value;
+            
+            if (timeFraction === 1) {
+                counter.innerText += suffix;
+            }
+            if (timeFraction < 1) {
+                // استمر في الحلقة
+                counter.animationFrameId = requestAnimationFrame(step);
+            }
+        }
+       
+        counter.animationFrameId = requestAnimationFrame(step);
+    }
+    const counterObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                
+                performanceSection.classList.add('is-visible');
+                // 2. تشغيل العدادات
+                const counters = performanceSection.querySelectorAll('.metric-number');
+                counters.forEach(animateCounter);
+            } else {
+               
+                performanceSection.classList.remove('is-visible');
+                
+                const counters = performanceSection.querySelectorAll('.metric-number');
+                counters.forEach(counter => {
+                    if (counter.animationFrameId) {
+                        cancelAnimationFrame(counter.animationFrameId);
+                    }
+                    counter.innerText = '0';
+                });
+            }
+        });
+    }, {
+        threshold: 0.2 // يبدأ عندما يكون 20% من العنصر مرئياً
+    });
+    if (performanceSection) {
+        counterObserver.observe(performanceSection);
+    }
+});
+
+// Animation Observer for Stats Section
+const statsSection = document.getElementById('statsSection');
+const animationObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            statsSection.classList.add('animated');
+            
+            // Animate the curve by changing its background
+            const curve = statsSection.querySelector('.curve');
+            if (curve) {
+                curve.style.background = 'linear-gradient(135deg,#2b6ef2,#00d1ff)';
+            }
+
+            // Animate the gauge
+            const gaugeFill = statsSection.querySelector('.gauge-fill');
+            if (gaugeFill) {
+                setTimeout(() => {
+                    gaugeFill.style.transform = 'rotate(30deg)';
+                }, 300);
+            }
+
+            // Animate the bars
+            const bars = statsSection.querySelectorAll('.bar');
+            bars.forEach((bar, index) => {
+                setTimeout(() => {
+                    bar.style.height = bar.style.getPropertyValue('--h');
+                }, 400 + index * 100); // Stagger the animation
+            });
+
+            // Animate the counter
+            let counter = 0;
+            let target = 80;
+            let speed = 25;
+            const counterElement = document.getElementById("successCounter");
+            if (counterElement) {
+                const interval = setInterval(() => {
+                    if(counter < target) {
+                        counter++;
+                        counterElement.textContent = counter;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, speed);
+            }
+
+            // Disconnect observer after animation to prevent re-triggering
+            animationObserver.unobserve(statsSection);
+        }
+    });
+}, {
+    threshold: 0.2 // Trigger when 20% of the section is visible
+});
+
+if (statsSection) {
+    animationObserver.observe(statsSection);
+}
+const cards = document.querySelectorAll(".download-card");
+cards.forEach((card, index) => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    setTimeout(() => {
+        card.style.transition = "0.6s";
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0)";
+    }, index * 200);
+});
+
+</script>
+</html>
